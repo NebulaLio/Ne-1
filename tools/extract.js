@@ -1,5 +1,11 @@
 const fs = require("fs");
-const src = fs.readFileSync(process.argv[2] || "app.js", "utf8");
+const path = require("path");
+// v2：app.js 已拆成 js/01-data.js … js/10-a11y.js；沒給參數時把它們依序接起來讀
+const jsDir = path.join(__dirname, "..", "js");
+const src = process.argv[2]
+  ? fs.readFileSync(process.argv[2], "utf8")
+  : fs.readdirSync(jsDir).filter((name) => /^(0\d|10)-.*\.js$/.test(name)).sort()
+      .map((name) => fs.readFileSync(path.join(jsDir, name), "utf8")).join("\n");
 
 function sliceBlock(startMarker, endMarker) {
   const s = src.indexOf(startMarker);

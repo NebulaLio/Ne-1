@@ -77,13 +77,13 @@
   /* ==========================================================================
      A. 主題管理
      ========================================================================== */
-  const THEME_SEQUENCE = ["nebula", "industrial", "studio"];
-  const THEME_LABELS = { nebula: "星雲", industrial: "工業", studio: "錄音室" };
+  const THEME_SEQUENCE = ["atlas", "nebula", "industrial", "studio"];
+  const THEME_LABELS = { atlas: "藍曬星圖", nebula: "星雲", industrial: "工業", studio: "錄音室" };
 
   function cycleTheme() {
     if (typeof state === "undefined") return;
     const index = THEME_SEQUENCE.indexOf(state.theme);
-    state.theme = THEME_SEQUENCE[(index + 1) % THEME_SEQUENCE.length] || "nebula";
+    state.theme = THEME_SEQUENCE[(index + 1) % THEME_SEQUENCE.length] || "atlas";
     if (typeof applyTheme === "function") applyTheme();
     if (typeof persist === "function") persist();
     if (typeof showToast === "function") {

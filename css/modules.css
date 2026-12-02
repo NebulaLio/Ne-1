@@ -1,0 +1,668 @@
+/* ============================================================================
+   Nebula v2 · 新模組樣式（聽力訓練／節奏訓練／進行生成器／和弦星座圖）
+   只用主題變數，四個主題都能用。
+   ========================================================================== */
+
+.nav-group-label {
+  margin: 14px 0 4px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+.nav-group-label:first-child {
+  margin-top: 0;
+}
+
+.reverb-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reverb-control input {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.reverb-control output {
+  min-width: 2.5ch;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.settings-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ── 共用 ─────────────────────────────────────────────────────────────── */
+
+.v2-module {
+  display: grid;
+  gap: var(--gap, 20px);
+}
+
+.v2-grid {
+  display: grid;
+  gap: var(--gap, 20px);
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  align-items: start;
+}
+
+.v2-panel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.v2-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.v2-panel-head h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.v2-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.v2-field-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.v2-field .segmented {
+  flex-wrap: wrap;
+}
+
+.v2-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.v2-range input {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--accent);
+}
+
+.v2-range output {
+  min-width: 8ch;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.v2-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.v2-chip {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.v2-module kbd {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* ── 聽力訓練 ─────────────────────────────────────────────────────────── */
+
+.ear-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ear-stage {
+  display: grid;
+  gap: 16px;
+  padding: 26px 0 20px;
+}
+
+.ear-prompt {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ear-actions,
+.rhythm-actions,
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ear-answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.ear-answer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius-sm, 8px);
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ear-answer kbd {
+  margin: 0 8px 0 0;
+  min-width: 1.4em;
+  text-align: center;
+}
+
+.ear-answer:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.ear-answer:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ear-answer.is-right {
+  border-color: var(--atlas-mint, #34d399);
+  background: color-mix(in srgb, var(--atlas-mint, #34d399) 18%, transparent);
+}
+
+.ear-answer.is-wrong {
+  border-color: var(--rose);
+  background: color-mix(in srgb, var(--rose) 16%, transparent);
+  text-decoration: line-through;
+}
+
+.ear-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--atlas-mint, #34d399);
+  background: var(--glass);
+}
+
+.ear-feedback.is-wrong {
+  border-left-color: var(--rose);
+}
+
+.ear-compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ear-session {
+  display: flex;
+  gap: 28px;
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.ear-session dt {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.ear-session dd {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ear-stat-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ear-stat {
+  display: grid;
+  grid-template-columns: minmax(84px, 1fr) minmax(60px, 1.4fr) auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.ear-stat-bar {
+  height: 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ear-stat-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.ear-stat-value {
+  min-width: 7ch;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ear-stat-value small {
+  color: var(--muted);
+}
+
+/* ── 節奏訓練 ─────────────────────────────────────────────────────────── */
+
+.rhythm-grid {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  margin: 26px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius-sm, 8px);
+  overflow: hidden;
+}
+
+.rhythm-cell {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 4px;
+  height: 104px;
+  padding-bottom: 8px;
+  border-left: 1px solid transparent;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.rhythm-cell.is-beat {
+  border-left-color: var(--line);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.rhythm-cell:first-child {
+  border-left: 0;
+}
+
+.rhythm-dot {
+  position: absolute;
+  top: 22px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.rhythm-cell.is-on .rhythm-dot {
+  top: 14px;
+  width: 22px;
+  height: 22px;
+  background: var(--ink);
+}
+
+.rhythm-cell.is-tight .rhythm-dot {
+  background: var(--atlas-mint, #34d399);
+}
+
+.rhythm-cell.is-loose .rhythm-dot {
+  background: var(--accent);
+}
+
+.rhythm-cell.is-missed .rhythm-dot {
+  background: transparent;
+  border: 2px dashed var(--rose);
+}
+
+.rhythm-cell small {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.rhythm-status {
+  min-height: 1.6em;
+  margin: 10px 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.rhythm-pad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 120px;
+  margin-top: 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 700;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.rhythm-pad.is-live {
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.rhythm-pad.is-hit {
+  animation: rhythm-hit 0.14s ease-out;
+}
+
+@keyframes rhythm-hit {
+  from { background: color-mix(in srgb, var(--accent) 40%, transparent); }
+  to { background: transparent; }
+}
+
+.rhythm-score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+
+.rhythm-score strong {
+  font-size: 56px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rhythm-result ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.rhythm-comp {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* ── 進行生成器 ───────────────────────────────────────────────────────── */
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px 24px;
+}
+
+.lab-controls select {
+  min-height: 38px;
+  min-width: 76px;
+}
+
+.lab-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius-sm, 8px);
+  overflow: hidden;
+}
+
+.lab-card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 14px 16px 16px;
+  border-left: 1px solid var(--line);
+  border-top: 3px solid transparent;
+  min-width: 0;
+}
+
+.lab-card:nth-child(4n + 1) {
+  border-left: 0;
+}
+
+.lab-track-8 .lab-card:nth-child(n + 5) {
+  border-top-width: 3px;
+  box-shadow: 0 -1px 0 var(--line);
+  margin-top: 1px;
+}
+
+/* 功能色：主＝紙白、下屬＝淺青、屬＝黃 */
+.lab-card.fn-T { border-top-color: var(--ink); }
+.lab-card.fn-S { border-top-color: var(--blue); }
+.lab-card.fn-D { border-top-color: var(--accent); }
+
+.lab-card.is-playing {
+  background: var(--accent-soft);
+}
+
+.lab-bar,
+.lab-fn,
+.lab-notes {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.lab-chord {
+  display: grid;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lab-chord strong {
+  font-size: clamp(24px, 2.8vw, 38px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.lab-roman {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.lab-notes {
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-lock {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.lab-lock.is-locked {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.lab-loop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.lab-spacer {
+  flex: 1;
+}
+
+.lab-why ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.85;
+  font-size: 14.5px;
+  max-width: 70ch;
+}
+
+/* ── 和弦星座圖 ───────────────────────────────────────────────────────── */
+
+.chord-constellation {
+  margin: 4px 0 10px;
+  max-width: 220px;
+}
+
+.chord-constellation svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chord-constellation .orbit {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.chord-constellation .shape {
+  fill: color-mix(in srgb, var(--ink) 7%, transparent);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.chord-constellation .star circle {
+  fill: var(--subtle);
+}
+
+.chord-constellation .star.is-on circle {
+  fill: var(--ink);
+}
+
+.chord-constellation .star.is-root circle {
+  fill: var(--accent);
+}
+
+.chord-constellation .star text {
+  font-size: 9.5px;
+  fill: var(--subtle);
+}
+
+.chord-constellation .star.is-on text {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .v2-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-card:nth-child(4n + 1) {
+    border-left: 1px solid var(--line);
+  }
+
+  .lab-card:nth-child(2n + 1) {
+    border-left: 0;
+  }
+
+  .lab-card:nth-child(n + 3) {
+    box-shadow: 0 -1px 0 var(--line);
+  }
+
+  .rhythm-cell {
+    height: 84px;
+  }
+
+  .rhythm-cell.is-on .rhythm-dot {
+    width: 14px;
+    height: 14px;
+    top: 18px;
+  }
+
+  .rhythm-count {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rhythm-pad.is-hit {
+    animation: none;
+  }
+}
+
+/* 換頁時標題會被程式聚焦（給讀屏用），不需要顯示焦點框 */
+#viewTitle:focus {
+  outline: none;
+}
+
+.lab-loop {
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lab-loop input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}

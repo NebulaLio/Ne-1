@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nebula · 樂理與創作星圖</title>
     <meta name="description" content="Nebula 是不必登入即可使用的樂理工坊：30 種和弦、41 種調式、五度圈、音程與聲部工具、樂句庫、ABRSM 測驗、六線譜與鋼琴譜編輯，支援三檔解說、三種主題與六種全站音色。" />
-    <meta name="theme-color" content="#0a0f22" />
+    <meta name="theme-color" content="#0f3460" />
     <link rel="canonical" href="https://www.nebula.ink/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nebula" />
@@ -18,8 +18,11 @@
     <link rel="stylesheet" href="themes.css" />
     <link rel="stylesheet" href="studio/gp-studio.css" />
     <link rel="stylesheet" href="ui.css" />
+    <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/atlas.css" />
+    <link rel="stylesheet" href="css/modules.css" />
   </head>
-  <body>
+  <body data-theme="atlas">
     <a class="skip-link" href="#mainWorkspace">跳到主要内容</a>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -102,17 +105,24 @@
         </div>
 
         <nav class="nav-list" id="mainNav" aria-label="功能导航">
+          <p class="nav-group-label">查阅</p>
           <button class="nav-button active" data-view="dictionary" type="button" aria-current="page">和弦词典</button>
-          <button class="nav-button" data-view="theory" type="button">乐理解析</button>
           <button class="nav-button" data-view="intervals" type="button">音程词典</button>
-          <button class="nav-button" data-view="fifths" type="button">五度圈</button>
-          <button class="nav-button" data-view="progressions" type="button">功能和声</button>
           <button class="nav-button" data-view="modes" type="button">调式大全</button>
-          <button class="nav-button" data-view="analysis" type="button">声谱分析</button>
-          <button class="nav-button" data-view="voice" type="button">声部进行</button>
+          <button class="nav-button" data-view="fifths" type="button">五度圈</button>
           <button class="nav-button" data-view="library" type="button">乐理图书馆</button>
-          <button class="nav-button" data-view="phrases" type="button">乐句工坊</button>
+          <p class="nav-group-label">理解</p>
+          <button class="nav-button" data-view="theory" type="button">乐理解析</button>
+          <button class="nav-button" data-view="progressions" type="button">功能和声</button>
+          <button class="nav-button" data-view="voice" type="button">声部进行</button>
+          <button class="nav-button" data-view="analysis" type="button">声谱分析</button>
+          <p class="nav-group-label">练习</p>
+          <button class="nav-button" data-view="ear" type="button">听力训练</button>
+          <button class="nav-button" data-view="rhythm" type="button">节奏训练</button>
           <button class="nav-button" data-view="quiz" type="button">测验闯关</button>
+          <p class="nav-group-label">创作</p>
+          <button class="nav-button" data-view="lab" type="button">进行生成器</button>
+          <button class="nav-button" data-view="phrases" type="button">乐句工坊</button>
           <button class="nav-button" data-view="scores" type="button">谱例编辑</button>
         </nav>
 
@@ -150,9 +160,20 @@
               </summary>
               <div class="settings-panel">
                 <div class="settings-group">
+                  <label class="settings-group-title" for="reverbAmount">空间感</label>
+                  <div class="reverb-control">
+                    <input id="reverbAmount" type="range" min="0" max="100" step="5" value="60" aria-describedby="reverbAmountHint" />
+                    <output id="reverbAmountValue" for="reverbAmount">60</output>
+                  </div>
+                  <p class="settings-hint" id="reverbAmountHint">残响的多少。0 是完全干声，适合听清和弦里的每个音。</p>
+                </div>
+                <div class="settings-group">
                   <span class="settings-group-title">主题</span>
                   <div class="theme-switch" id="themeSwitch" role="group" aria-label="主题切换">
-                    <button class="theme-chip active" type="button" data-theme-choice="nebula" aria-pressed="true" title="星云：原有星际深色主题">
+                    <button class="theme-chip active" type="button" data-theme-choice="atlas" aria-pressed="true" title="蓝晒星图：普鲁士蓝底、白色线稿，没有光晕与玻璃模糊">
+                      <span class="theme-dot atlas" aria-hidden="true"></span><span class="theme-chip-text">蓝晒星图</span>
+                    </button>
+                    <button class="theme-chip" type="button" data-theme-choice="nebula" aria-pressed="false" title="星云：原有星际深色主题">
                       <span class="theme-dot nebula" aria-hidden="true"></span><span class="theme-chip-text">星云</span>
                     </button>
                     <button class="theme-chip" type="button" data-theme-choice="industrial" aria-pressed="false" title="硬体极简工业风：雾面铝金属、高饱和橘黄、1px 网格与等宽技术字体">
@@ -1100,6 +1121,12 @@
           </div>
         </section>
 
+        <section id="ear" class="view" aria-labelledby="viewTitle" aria-hidden="true"><div id="earRoot" class="v2-module"></div></section>
+
+        <section id="rhythm" class="view" aria-labelledby="viewTitle" aria-hidden="true"><div id="rhythmRoot" class="v2-module"></div></section>
+
+        <section id="lab" class="view" aria-labelledby="viewTitle" aria-hidden="true"><div id="labRoot" class="v2-module"></div></section>
+
         <section id="analysis" class="view" aria-labelledby="viewTitle">
           <header class="analysis-header">
             <div>
@@ -1333,15 +1360,27 @@
     </div>
 
     <script type="module" src="firebase-init.js"></script>
-    <script src="levels.js"></script>
-    <script src="levels-en.js"></script>
-    <script src="en-map.js"></script>
-    <script src="app.js"></script>
-    <script src="studio.js"></script>
-    <script src="studio/gp-model.js"></script>
-    <script src="studio/gp-audio.js"></script>
-    <script src="studio/gp-storage.js"></script>
-    <script src="studio/gp-renderer.js"></script>
-    <script src="studio/gp-studio.js"></script>
+    <script defer src="levels.js"></script>
+    <script defer src="js/01-data.js"></script>
+    <script defer src="js/02-core.js"></script>
+    <script defer src="js/03-audio.js"></script>
+    <script defer src="js/04-views.js"></script>
+    <script defer src="js/05-scores.js"></script>
+    <script defer src="js/06-english.js"></script>
+    <script defer src="js/07-notation.js"></script>
+    <script defer src="js/08-voice-leading.js"></script>
+    <script defer src="js/09-library.js"></script>
+    <script defer src="js/10-a11y.js"></script>
+    <script defer src="js/11-english-loader.js"></script>
+    <script defer src="js/12-ear-trainer.js"></script>
+    <script defer src="js/13-rhythm-trainer.js"></script>
+    <script defer src="js/14-progression-lab.js"></script>
+    <script defer src="js/15-constellation.js"></script>
+    <script defer src="studio.js"></script>
+    <script defer src="studio/gp-model.js"></script>
+    <script defer src="studio/gp-audio.js"></script>
+    <script defer src="studio/gp-storage.js"></script>
+    <script defer src="studio/gp-renderer.js"></script>
+    <script defer src="studio/gp-studio.js"></script>
   </body>
 </html>

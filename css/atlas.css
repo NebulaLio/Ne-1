@@ -1,0 +1,696 @@
+/* ============================================================================
+   Nebula v2 · 藍曬星圖（atlas）主題
+   最後載入，只作用在 body[data-theme="atlas"]。
+
+   設計依據：藍曬（cyanotype）是最早的星圖與工程藍圖的印法——普魯士藍底、
+   白色線稿、沒有光暈。這個主題照這個規則走：
+   - 面與面之間用 1px 白線區分，不用陰影、玻璃模糊或漸層光。
+   - 顏色只有四個角色：紙白（文字與主要動作）、北極星黃（根音／目前選中）、
+     珊瑚（張力音／錯誤）、淺青（次要強調）。
+   - 拉丁字母與數字用 Bricolage Grotesque，中文沿用系統字體。
+   ========================================================================== */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body[data-theme="atlas"] {
+  color-scheme: dark;
+  --atlas-ground: #0d3157;
+  --atlas-sunk: #0a2747;
+  --atlas-raised: #123b68;
+  --atlas-paper: #f1f6fb;
+  --atlas-star: #ffd34d;
+  --atlas-coral: #ff9478;
+  --atlas-cyan: #8fd3f4;
+  --atlas-mint: #7fe0b0;
+  --atlas-line: rgba(233, 242, 250, 0.2);
+  --atlas-line-strong: rgba(233, 242, 250, 0.46);
+
+  --bg: var(--atlas-ground);
+  --surface: var(--atlas-raised);
+  --surface-strong: #164575;
+  --ink: var(--atlas-paper);
+  --muted: #b4cbe1;
+  --subtle: #86a5c2;
+  --line: var(--atlas-line);
+  --accent: var(--atlas-star);
+  --accent-dark: var(--atlas-star);
+  --accent-soft: rgba(255, 211, 77, 0.14);
+  --success: var(--atlas-star);
+  --warm: var(--atlas-coral);
+  --rose: var(--atlas-coral);
+  --blue: var(--atlas-cyan);
+  --glass: rgba(233, 242, 250, 0.05);
+  --shadow: none;
+  --glow: none;
+  --radius: 6px;
+  --ui-radius-sm: 4px;
+  --ui-line: var(--atlas-line);
+  --ui-card: var(--atlas-raised);
+
+  --panel: var(--atlas-raised);
+  --panel-soft: var(--atlas-sunk);
+  --viz-a: var(--atlas-star);
+  --viz-b: var(--atlas-coral);
+  --viz-c: var(--atlas-cyan);
+  --viz-grid: rgba(233, 242, 250, 0.12);
+  --viz-ink: #b4cbe1;
+  --pad-bg: var(--atlas-raised);
+  --pad-border: var(--atlas-line-strong);
+  --pad-shadow: none;
+  --pad-shadow-pressed: none;
+  --pad-shadow-on: none;
+  --transport-bg: var(--atlas-sunk);
+  --transport-border: var(--atlas-line-strong);
+  --transport-shadow: none;
+
+  font-family: "Bricolage Grotesque", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+  color: var(--ink);
+  background-color: var(--atlas-ground);
+  /* 藍圖方格：每 32px 一條細線 */
+  background-image:
+    linear-gradient(rgba(233, 242, 250, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 242, 250, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-attachment: fixed;
+  animation: none;
+}
+
+body[data-theme="atlas"] *,
+body[data-theme="atlas"] *::before,
+body[data-theme="atlas"] *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+body[data-theme="atlas"] :focus-visible {
+  outline: 2px solid var(--atlas-star) !important;
+  outline-offset: 2px;
+}
+
+body[data-theme="atlas"] button,
+body[data-theme="atlas"] input,
+body[data-theme="atlas"] select,
+body[data-theme="atlas"] textarea {
+  font-family: inherit;
+}
+
+/* 舊主題的裝飾層：光球、星座底圖、掃描線 */
+body[data-theme="atlas"] .nebula-orb,
+body[data-theme="atlas"] .constellation-map,
+body[data-theme="atlas"] .view-coord,
+body[data-theme="atlas"] #topbarEyebrow {
+  display: none !important;
+}
+
+body[data-theme="atlas"]::before,
+body[data-theme="atlas"]::after {
+  content: none !important;
+}
+
+/* 角色色：根音／目前選中＝黃，其餘和弦音＝淺青 */
+body[data-theme="atlas"] {
+  --success: var(--atlas-cyan);
+}
+
+/* ── 外框：側欄、頁首、頁面 ───────────────────────────────────────────── */
+
+body[data-theme="atlas"] .sidebar {
+  gap: 10px;
+  background: var(--atlas-sunk);
+  border-right: 1px solid var(--atlas-line);
+  overflow-y: auto;
+}
+
+body[data-theme="atlas"] .brand-mark {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--atlas-line-strong);
+  border-radius: 6px;
+  background: var(--atlas-ground);
+}
+
+body[data-theme="atlas"] .brand-mark svg > rect,
+body[data-theme="atlas"] .brand-mark svg > circle:first-of-type {
+  fill: transparent;
+  stroke: none;
+}
+
+body[data-theme="atlas"] .brand h1 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+body[data-theme="atlas"] .brand p {
+  color: var(--muted);
+}
+
+body[data-theme="atlas"] .nav-list {
+  gap: 1px;
+}
+
+body[data-theme="atlas"] .nav-button {
+  min-height: 33px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+body[data-theme="atlas"] .nav-button::before,
+body[data-theme="atlas"] .nav-button::after {
+  content: none;
+}
+
+body[data-theme="atlas"] .nav-button:hover {
+  background: rgba(233, 242, 250, 0.07);
+  color: var(--ink);
+}
+
+/* 目前頁面：一顆黃色的星 + 紙白文字 */
+body[data-theme="atlas"] .nav-button.active {
+  background: rgba(233, 242, 250, 0.1);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+body[data-theme="atlas"] .nav-button.active::before {
+  content: "";
+  position: static;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--atlas-star);
+  transform: none;
+  opacity: 1;
+}
+
+body[data-theme="atlas"] .nav-group-label {
+  margin-top: 12px;
+  color: var(--subtle);
+}
+
+body[data-theme="atlas"] .quick-panel {
+  border: 1px solid var(--atlas-line);
+  border-radius: 6px;
+  background: transparent;
+}
+
+body[data-theme="atlas"] .eyebrow {
+  color: var(--muted);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+}
+
+body[data-theme="atlas"] .topbar {
+  border: 0;
+  border-bottom: 1px solid var(--atlas-line);
+  border-radius: 0;
+  background: var(--atlas-ground);
+}
+
+body[data-theme="atlas"] #viewTitle {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  outline: none !important;
+}
+
+body[data-theme="atlas"] .tone-picker,
+body[data-theme="atlas"] .topbar-settings > summary,
+body[data-theme="atlas"] .topbar-actions > button,
+body[data-theme="atlas"] .topbar-actions > a {
+  border: 1px solid var(--atlas-line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+}
+
+body[data-theme="atlas"] .tone-preview {
+  border-radius: 3px;
+  background: var(--atlas-paper);
+  color: var(--atlas-ground);
+}
+
+body[data-theme="atlas"] .settings-panel {
+  border: 1px solid var(--atlas-line-strong);
+  border-radius: 6px;
+  background: var(--atlas-sunk);
+}
+
+body[data-theme="atlas"] .level-chip {
+  border: 1px solid var(--atlas-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+}
+
+body[data-theme="atlas"] .level-chip *,
+body[data-theme="atlas"] .mode-group-title,
+body[data-theme="atlas"] .term-cat-pill,
+body[data-theme="atlas"] .quiz-badge,
+body[data-theme="atlas"] .difficulty-badge,
+body[data-theme="atlas"] .view th,
+body[data-theme="atlas"] .view h4 {
+  color: var(--ink);
+}
+
+/* ── 面板與卡片：1px 線稿，不用陰影 ───────────────────────────────────── */
+
+body[data-theme="atlas"] .theory-panel,
+body[data-theme="atlas"] .chord-focus,
+body[data-theme="atlas"] .instrument-map,
+body[data-theme="atlas"] .theory-sidebar,
+body[data-theme="atlas"] .chord-card,
+body[data-theme="atlas"] .mode-card,
+body[data-theme="atlas"] .knowledge-card,
+body[data-theme="atlas"] .phrase-card,
+body[data-theme="atlas"] .quiz-card,
+body[data-theme="atlas"] .score-panel,
+body[data-theme="atlas"] .calculator-panel,
+body[data-theme="atlas"] .reference-panel,
+body[data-theme="atlas"] .scale-panel,
+body[data-theme="atlas"] .library-panel,
+body[data-theme="atlas"] .creator-panel,
+body[data-theme="atlas"] .progression-library,
+body[data-theme="atlas"] .progression-builder,
+body[data-theme="atlas"] .voice-controls,
+body[data-theme="atlas"] .voice-visual-wrap,
+body[data-theme="atlas"] .picker-dock,
+body[data-theme="atlas"] .gf-pattern-card,
+body[data-theme="atlas"] .abrsm-q-card {
+  border: 1px solid var(--atlas-line);
+  border-radius: 6px;
+  background: var(--atlas-raised);
+  background-image: none;
+}
+
+body[data-theme="atlas"] .picker-dock {
+  background: transparent;
+  border: 0;
+}
+
+body[data-theme="atlas"] .chord-card:hover,
+body[data-theme="atlas"] .mode-card:hover,
+body[data-theme="atlas"] .knowledge-card:hover,
+body[data-theme="atlas"] .phrase-card:hover {
+  border-color: var(--atlas-line-strong);
+  transform: none;
+}
+
+body[data-theme="atlas"] .chord-card.active,
+body[data-theme="atlas"] .mode-card.active,
+body[data-theme="atlas"] .gf-pattern-card.active {
+  border-color: var(--atlas-star);
+  background: var(--surface-strong);
+  background-image: none;
+}
+
+body[data-theme="atlas"] .chord-card::before,
+body[data-theme="atlas"] .chord-card::after,
+body[data-theme="atlas"] .mode-card::before,
+body[data-theme="atlas"] .theory-panel::before,
+body[data-theme="atlas"] .chord-focus::before,
+body[data-theme="atlas"] .chord-focus::after {
+  content: none;
+}
+
+/* 凹下去的工作面：琴鍵、五線譜、指板、譜例、程式碼 */
+body[data-theme="atlas"] .piano-visual,
+body[data-theme="atlas"] .staff-visual-card,
+body[data-theme="atlas"] .fretboard-visual,
+body[data-theme="atlas"] .spectrum-node,
+body[data-theme="atlas"] .mode-meters-grid,
+body[data-theme="atlas"] .mode-piano-strip,
+body[data-theme="atlas"] .staff-svg-wrap,
+body[data-theme="atlas"] .terms-table-wrap,
+body[data-theme="atlas"] .gf-controls-bar,
+body[data-theme="atlas"] .gf-advice-card,
+body[data-theme="atlas"] .abrsm-inline-quiz,
+body[data-theme="atlas"] .abrsm-q-btn,
+body[data-theme="atlas"] .spectrum-canvas-wrap,
+body[data-theme="atlas"] .band-meter-track,
+body[data-theme="atlas"] .harmonic-bars,
+body[data-theme="atlas"] .chroma-bars,
+body[data-theme="atlas"] .quiz-stat-box,
+body[data-theme="atlas"] .phrase-mini-viz,
+body[data-theme="atlas"] .tab-tool-strip,
+body[data-theme="atlas"] .tab-measure-box,
+body[data-theme="atlas"] .score-preview,
+body[data-theme="atlas"] .piano-roll-card,
+body[data-theme="atlas"] .loop-track,
+body[data-theme="atlas"] .transport-chord,
+body[data-theme="atlas"] .progression-lane,
+body[data-theme="atlas"] .view code,
+body[data-theme="atlas"] .view th,
+body[data-theme="atlas"] kbd {
+  border-color: var(--atlas-line);
+  background: var(--atlas-sunk);
+  background-image: none;
+}
+
+body[data-theme="atlas"] .view code {
+  color: var(--atlas-cyan);
+}
+
+/* 淡色標籤 */
+body[data-theme="atlas"] .tag,
+body[data-theme="atlas"] .term-cat-pill,
+body[data-theme="atlas"] .quiz-badge,
+body[data-theme="atlas"] .difficulty-badge,
+body[data-theme="atlas"] .function-badge,
+body[data-theme="atlas"] .played-note-badge,
+body[data-theme="atlas"] .tab-dur-badge,
+body[data-theme="atlas"] .shape-fret,
+body[data-theme="atlas"] .history-intro,
+body[data-theme="atlas"] .chord-insert-bar,
+body[data-theme="atlas"] .spectrum-node.active {
+  border-color: var(--atlas-line);
+  background: rgba(233, 242, 250, 0.08);
+  color: var(--ink);
+}
+
+body[data-theme="atlas"] .tab-dur-badge.active-col,
+body[data-theme="atlas"] .spectrum-node.active {
+  border-color: var(--atlas-star);
+}
+
+body[data-theme="atlas"] .mode-spectrum-bar,
+body[data-theme="atlas"] .mode-meter-fill,
+body[data-theme="atlas"] .phrase-contour-bar {
+  background: var(--atlas-cyan);
+  background-image: none;
+}
+
+body[data-theme="atlas"] .mode-spectrum-bar {
+  background: var(--atlas-line);
+}
+
+body[data-theme="atlas"] .gp-track-dot {
+  background: var(--atlas-star);
+}
+
+/* ── 控制項 ───────────────────────────────────────────────────────────── */
+
+body[data-theme="atlas"] .primary-button,
+body[data-theme="atlas"] .secondary-button,
+body[data-theme="atlas"] .ghost-button,
+body[data-theme="atlas"] .chip-btn,
+body[data-theme="atlas"] .segment,
+body[data-theme="atlas"] .theme-chip {
+  border-radius: 4px;
+  background-image: none;
+  font-weight: 600;
+  transform: none;
+}
+
+body[data-theme="atlas"] .primary-button {
+  border: 1px solid var(--atlas-paper);
+  background: var(--atlas-paper);
+  color: var(--atlas-ground);
+}
+
+body[data-theme="atlas"] .primary-button:hover:not(:disabled) {
+  border-color: var(--atlas-star);
+  background: var(--atlas-star);
+  color: var(--atlas-sunk);
+}
+
+body[data-theme="atlas"] .secondary-button {
+  border: 1px solid var(--atlas-line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+body[data-theme="atlas"] .ghost-button,
+body[data-theme="atlas"] .chip-btn,
+body[data-theme="atlas"] .theme-chip {
+  border: 1px solid var(--atlas-line);
+  background: transparent;
+  color: var(--ink);
+}
+
+body[data-theme="atlas"] .secondary-button:hover:not(:disabled),
+body[data-theme="atlas"] .ghost-button:hover:not(:disabled),
+body[data-theme="atlas"] .chip-btn:hover,
+body[data-theme="atlas"] .theme-chip:hover {
+  border-color: var(--atlas-paper);
+  background: rgba(233, 242, 250, 0.08);
+}
+
+body[data-theme="atlas"] button:disabled {
+  opacity: 0.4;
+}
+
+body[data-theme="atlas"] .segmented {
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--atlas-line-strong);
+  border-radius: 4px;
+  background: transparent;
+  overflow: hidden;
+}
+
+body[data-theme="atlas"] .segment {
+  border: 0;
+  border-left: 1px solid var(--atlas-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+body[data-theme="atlas"] .segment:first-child {
+  border-left: 0;
+}
+
+body[data-theme="atlas"] .segment::after {
+  content: none;
+}
+
+body[data-theme="atlas"] .segment:hover {
+  color: var(--ink);
+  background: rgba(233, 242, 250, 0.08);
+}
+
+body[data-theme="atlas"] .segment.active,
+body[data-theme="atlas"] .chip-btn.active,
+body[data-theme="atlas"] .theme-chip.active {
+  border-color: var(--atlas-paper);
+  background: var(--atlas-paper);
+  color: var(--atlas-ground);
+}
+
+body[data-theme="atlas"] .theme-dot.atlas,
+.theme-dot.atlas {
+  background: #0d3157;
+  border: 1px solid #f1f6fb;
+  color: #0d3157;
+}
+
+body[data-theme="atlas"] input[type="text"],
+body[data-theme="atlas"] input[type="search"],
+body[data-theme="atlas"] input[type="number"],
+body[data-theme="atlas"] select,
+body[data-theme="atlas"] textarea {
+  border: 1px solid var(--atlas-line-strong);
+  border-radius: 4px;
+  background-color: var(--atlas-sunk);
+  color: var(--ink);
+}
+
+body[data-theme="atlas"] input::placeholder,
+body[data-theme="atlas"] textarea::placeholder {
+  color: var(--subtle);
+}
+
+body[data-theme="atlas"] input[type="checkbox"],
+body[data-theme="atlas"] input[type="radio"],
+body[data-theme="atlas"] input[type="range"] {
+  accent-color: var(--atlas-star);
+}
+
+body[data-theme="atlas"] .lab-loop {
+  white-space: nowrap;
+}
+
+body[data-theme="atlas"] .lab-loop input {
+  width: 18px;
+  height: 18px;
+}
+
+/* 和弦快速列 */
+body[data-theme="atlas"] .chord-rail button,
+body[data-theme="atlas"] .result-count {
+  border: 1px solid var(--atlas-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+}
+
+body[data-theme="atlas"] .chord-rail button:hover {
+  border-color: var(--atlas-paper);
+  color: var(--ink);
+}
+
+body[data-theme="atlas"] .chord-rail button.active {
+  border-color: var(--atlas-star);
+  background: var(--atlas-star);
+  color: var(--atlas-sunk);
+}
+
+/* ── 和弦詞典主畫面 ───────────────────────────────────────────────────── */
+
+body[data-theme="atlas"] #selectedChordName {
+  font-size: clamp(52px, 5.4vw, 84px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+body[data-theme="atlas"] .tone-pill {
+  border: 1px solid var(--atlas-cyan);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--atlas-cyan);
+}
+
+body[data-theme="atlas"] .tone-pill:first-child {
+  border-color: var(--atlas-star);
+  color: var(--atlas-star);
+}
+
+body[data-theme="atlas"] .construction-strip > * {
+  border: 0;
+  border-bottom: 1px solid var(--atlas-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+/* 琴鍵：白鍵是紙，黑鍵是底色；根音黃、和弦音淺青、調內音保持紙白 */
+body[data-theme="atlas"] .piano-key {
+  border: 1px solid var(--atlas-sunk);
+  border-radius: 0 0 3px 3px;
+  background: #b9cadb;
+  color: var(--atlas-sunk);
+}
+
+body[data-theme="atlas"] .piano-key.scale-active {
+  border-color: var(--atlas-sunk);
+  background: var(--atlas-paper);
+  color: var(--atlas-sunk);
+}
+
+body[data-theme="atlas"] .piano-key.black {
+  border-color: var(--atlas-line-strong);
+  background: var(--atlas-sunk);
+  color: var(--muted);
+}
+
+body[data-theme="atlas"] .piano-key.active,
+body[data-theme="atlas"] .piano-key.black.active {
+  border-color: var(--atlas-sunk);
+  background: var(--atlas-cyan);
+  color: var(--atlas-sunk);
+}
+
+body[data-theme="atlas"] .piano-key.root-key,
+body[data-theme="atlas"] .piano-key.black.root-key {
+  background: var(--atlas-star);
+  color: var(--atlas-sunk);
+}
+
+body[data-theme="atlas"] .piano-key.playing {
+  background: var(--atlas-coral);
+}
+
+body[data-theme="atlas"] .piano-key .piano-key-note,
+body[data-theme="atlas"] .piano-key .piano-key-note small {
+  color: inherit;
+}
+
+body[data-theme="atlas"] .piano-key-shortcut {
+  background: rgba(10, 39, 71, 0.14);
+  color: inherit;
+}
+
+body[data-theme="atlas"] .piano-key.black .piano-key-shortcut {
+  background: rgba(233, 242, 250, 0.12);
+}
+
+body[data-theme="atlas"] .piano-key-shortcut:empty {
+  visibility: hidden;
+}
+
+body[data-theme="atlas"] .mode-mini-key,
+body[data-theme="atlas"] .phrase-mini-key {
+  border-color: var(--atlas-sunk);
+  background: #b9cadb;
+  background-image: none;
+  color: var(--atlas-sunk);
+}
+
+body[data-theme="atlas"] .mode-mini-key.black,
+body[data-theme="atlas"] .phrase-mini-key.is-black {
+  background: var(--atlas-sunk);
+  border-color: var(--atlas-line-strong);
+}
+
+body[data-theme="atlas"] .mode-mini-key.in-mode,
+body[data-theme="atlas"] .phrase-mini-key.in-phrase,
+body[data-theme="atlas"] .phrase-mini-key.is-black.in-phrase {
+  background: var(--atlas-cyan);
+  border-color: var(--atlas-sunk);
+}
+
+body[data-theme="atlas"] .mode-mini-key.is-root {
+  background: var(--atlas-star);
+  color: var(--atlas-sunk);
+}
+
+/* 指板 */
+body[data-theme="atlas"] .fret-cell {
+  background: transparent;
+  background-image: none;
+  border-color: var(--atlas-line);
+}
+
+body[data-theme="atlas"] .fret-dot {
+  color: var(--atlas-sunk);
+}
+
+/* ── 播放控制條 ───────────────────────────────────────────────────────── */
+
+body[data-theme="atlas"] .knob,
+body[data-theme="atlas"] .knob-face {
+  background: var(--atlas-raised);
+  background-image: none;
+  border: 1px solid var(--atlas-line-strong);
+}
+
+body[data-theme="atlas"] .loop-seg.current {
+  background: var(--atlas-star);
+  color: var(--atlas-sunk);
+}
+
+/* 進入頁面時不再整頁滑入；只保留使用者操作觸發的回饋 */
+body[data-theme="atlas"] .view.view-enter,
+body[data-theme="atlas"] .view.view-enter * {
+  animation: none !important;
+}
