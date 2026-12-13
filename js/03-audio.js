@@ -609,6 +609,8 @@ function triggerMidi(midi, at, duration, velocity = 0.7) {
 }
 
 function stopAllAudio() {
+  window.cancelPractice?.();
+  window.stopNebulaSynth?.();
   if (!audioContext) return;
   heldPianoVoices.clear();
   const now = audioContext.currentTime;

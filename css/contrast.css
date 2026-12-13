@@ -1,0 +1,31 @@
+/* Keep legacy badges and diagrams legible on both paper and dark surfaces. */
+body[data-theme] .view :is(.score-chip,.quiz-badge,.mode-char-badge,.voice-verdict-pill,.function-badge,.mode-group-title span){
+ background:var(--surface-strong)!important;color:var(--ink)!important;border-color:var(--atlas-line-strong)!important
+}
+body[data-theme] .view :is(.term-lang-primary div,td[class*="term-lang-"],.quiz-stat-box strong,.voice-score strong,.spectrum-node strong,.spectrum-node span,.spectrum-node small,h4[style*="color"],strong[style*="#c7d2fe"]){color:var(--ink)!important}
+body[data-theme] .spectrum-node{background:var(--r)!important}
+body[data-theme] .spectrum-node.active{background:var(--surface-strong)!important;border-color:var(--a)!important}
+body[data-theme] .view .gp-btn.primary{color:var(--g)!important;background:var(--a)!important}
+body[data-theme] .view .gp-btn.danger{color:var(--b)!important;background:var(--r)!important}
+body[data-theme] .view .gp-score-svg text{fill:var(--ink)}
+body[data-theme] .view :is(.voice-title-left,.voice-title-right,.voice-distance){fill:var(--ink)}
+body[data-theme] .view .voice-distance-pill{fill:var(--r);stroke:var(--atlas-line-strong)}
+body[data-theme] .view .mode-mini-key.black:not(.active,.root-key){background:#202321;color:#fff}
+body[data-theme] .view .mode-mini-key span{color:inherit}
+body[data-theme] .view .piano-key .piano-key-shortcut{color:inherit!important;background:transparent!important;opacity:1}
+body[data-theme] .view .staff-svg:has(.gf-fret-node){background:#202630;--ink:#fcfaf2}
+body[data-theme] .view .staff-svg:has(.gf-fret-node) text:not(.gf-fret-node text){fill:#e6ebf0}
+body[data-theme] .gf-fret-node circle[fill="#6366f1"]{fill:#474bbb}
+body[data-theme] .gf-fret-node circle[fill="#f43f5e"]{fill:#b42d47}
+body[data-theme] .gf-fret-node circle[fill="#0ea5e9"]{fill:#03698e}
+body[data-theme] .view :is(select,textarea,input)::placeholder{color:var(--muted);opacity:1}
+body[data-theme] .view :is(select,select option){background-color:var(--r);color:var(--text)}
+body[data-theme] .view :is(.ear-answer,.rhythm-pad):disabled{color:var(--muted);opacity:.8}
+body[data-theme] .nav-button.active{background:var(--r);box-shadow:inset 3px 0 var(--a)!important}
+body[data-theme] .topbar-settings[open]{z-index:120}
+body[data-theme] .settings-panel{max-height:min(72dvh,760px);overflow-y:auto;overscroll-behavior:contain}
+
+body[data-theme] .view .mode-mini-key:is(.in-mode,.is-root,.is-char){color:var(--g)!important;background:var(--c)!important}
+body[data-theme] .view .mode-mini-key.is-char{background:var(--b)!important}
+body[data-theme] .view .mode-mini-key.is-root{background:var(--a)!important}
+body[data-theme] .view .mode-mini-key small{color:inherit;opacity:1!important}

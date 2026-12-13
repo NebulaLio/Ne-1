@@ -263,6 +263,8 @@ const EN_INTERVAL_NAMES = {
   m6: "Minor 6th", M6: "Major 6th", m7: "Minor 7th", M7: "Major 7th", P8: "Perfect octave",
 };
 const EN_VIEW_META = {
+  synth:{title:"Synth Workshop",eyebrow:"",lead:" "},
+  home:{title:"Daily practice", eyebrow:"", lead:" "},
   ear: { title: "Ear Training", eyebrow: "Intervals, chords and scale degrees by ear", lead: "Listen first, then answer. Questions you miss come back more often." },
   rhythm: { title: "Rhythm Trainer", eyebrow: "Tap patterns against the click", lead: "Hear the pattern once, then tap it with the space bar or the pad." },
   lab: { title: "Progression Lab", eyebrow: "Chord progressions by mood and style", lead: "Pick a key, a mood and a length to get a progression you can play straight away." },

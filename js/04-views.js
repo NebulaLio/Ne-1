@@ -2907,7 +2907,7 @@ function persist() {
         styleMode: state.styleMode,
         lang: state.lang,
         level: state.level,
-        theme: state.theme || "atlas",
+        theme: state.theme || "pine",
         playbackMode: state.playbackMode,
         tabTuning: state.tabTuning || "standard",
         tabCapo: state.tabCapo || 0,
@@ -2973,16 +2973,7 @@ function loadState() {
     state.styleMode = prefs.styleMode || "jazz";
     state.lang = ["zh-CN", "zh-HK", "en"].includes(prefs.lang) ? prefs.lang : "zh-HK";
     state.level = NBL ? NBL.normalizeLevel(prefs.level) : "learner";
-    state.theme = THEME_OPTIONS.includes(prefs.theme) ? prefs.theme : "atlas";
-    // v2 改版：第一次開啟時把舊的預設主題換成新的「蓝晒星图」，之後尊重使用者自己的選擇
-    try {
-      if (!window.localStorage.getItem("nebula.v2.themeMigrated")) {
-        window.localStorage.setItem("nebula.v2.themeMigrated", "1");
-        if (state.theme === "nebula") state.theme = "atlas";
-      }
-    } catch {
-      /* ignore */
-    }
+    state.theme = THEME_OPTIONS.includes(prefs.theme) ? prefs.theme : "pine";
     state.tabTuning = prefs.tabTuning || "standard";
     state.tabCapo = Number.isFinite(prefs.tabCapo) ? prefs.tabCapo : 0;
     state.tabCompact = !!prefs.tabCompact;
@@ -3059,6 +3050,8 @@ const VIEW_META = {
   rhythm: { title: "节奏训练", sector: "SECTOR 14 · PULSE", eyebrow: "跟着节拍器敲出节奏型", leadText: "听一遍示范，再用空格键或按钮把节奏敲出来。" },
   lab: { title: "进行生成器", sector: "SECTOR 15 · PROGRESSION LAB", eyebrow: "按情绪与风格生成和弦进行", leadText: "选调、情绪和长度，生成一条能直接试听的和弦进行。" },
 };
+VIEW_META.home = { title:"今日练习", sector:"", eyebrow:"", leadText:" " };
+VIEW_META.synth = {title:"合成器工坊",sector:"",eyebrow:"",leadText:" "};
 const VIEW_ORDER = Object.keys(VIEW_META);
 let currentViewId = "dictionary";
 let navLastFocused = null;
@@ -3112,15 +3105,15 @@ function setView(name, options = {}) {
   const { push = true, scroll = true, focus = true, animate = true } = options;
   const changed = next !== currentViewId;
   currentViewId = next;
+  document.body.dataset.page = next;
+  window.updatePracticeGuide?.();
+  if(next==="home") window.refreshPractice?.();
   document.querySelectorAll(".view").forEach((view) => {
     const on = view.id === next;
     view.classList.toggle("active", on);
     view.setAttribute("aria-hidden", String(!on));
     if (on && changed && animate && !prefersReducedMotion()) {
-      view.classList.remove("view-enter");
-      void view.offsetWidth;
-      view.classList.add("view-enter");
-      window.setTimeout(() => view.classList.remove("view-enter"), 560);
+      view.animate([{opacity:.55, transform:"translateY(5px)"},{opacity:1, transform:"none"}], {duration:185,easing:"ease-out"});
     }
   });
   document.querySelectorAll(".nav-button").forEach((button) => {
@@ -3728,13 +3721,13 @@ function bindEvents() {
   });
 
   window.addEventListener("popstate", () => {
-    const name = (location.hash || "").replace("#", "");
+    const name = (location.hash || "#home").replace("#", "");
     if (VIEW_META[name] && name !== currentViewId) {
       setView(name, { push: false, scroll: true });
     }
   });
   window.addEventListener("hashchange", () => {
-    const name = (location.hash || "").replace("#", "");
+    const name = (location.hash || "#home").replace("#", "");
     if (VIEW_META[name] && name !== currentViewId) {
       setView(name, { push: false, scroll: true });
     }
@@ -4387,10 +4380,11 @@ function bindEvents() {
 }
 
 function applyTheme() {
-  const theme = THEME_OPTIONS.includes(state.theme) ? state.theme : "atlas";
+  const theme = THEME_OPTIONS.includes(state.theme) ? state.theme : "pine";
   document.body.dataset.theme = theme;
-  document.body.classList.toggle("dark-mode", theme !== "industrial");
-  document.documentElement.style.colorScheme = theme === "industrial" ? "light" : "dark";
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue("--atlas-ground").trim();
+  document.body.classList.toggle("dark-mode", ["amber","plum"].includes(theme));
+  document.documentElement.style.colorScheme = !document.body.classList.contains("dark-mode") ? "light" : "dark";
   document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
     const active = btn.dataset.themeChoice === theme;
     btn.classList.toggle("active", active);

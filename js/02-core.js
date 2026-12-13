@@ -372,7 +372,7 @@ const state = {
   tabBeats: 4,
   tabGrid: [],
   tabCursor: 0,
-  theme: "atlas",
+  theme: "pine",
   tabChordRoot: 0,
   tabChordQuality: "maj",
   tabChordPosition: 0,

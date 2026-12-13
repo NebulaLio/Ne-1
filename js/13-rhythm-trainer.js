@@ -122,10 +122,8 @@
     run.taps.push(heard - run.barStart);
     blip(ctx.currentTime + 0.001, 300, 0.9, 0.03);
     const pad = root.querySelector("[data-rhythm-pad]");
-    if (pad) {
-      pad.classList.remove("is-hit");
-      void pad.offsetWidth;
-      pad.classList.add("is-hit");
+    if (pad && !prefersReducedMotion()) {
+      pad.animate([{backgroundColor:"color-mix(in srgb, var(--accent) 40%, transparent)"},{backgroundColor:"transparent"}], {duration:140,easing:"ease-out"});
     }
   }
 
@@ -149,6 +147,7 @@
     const spread = hits.length ? hits.reduce((sum, note) => sum + Math.abs(note.offset), 0) / hits.length : 0;
     const accuracy = Math.max(0, hits.reduce((sum, note) => sum + (1 - Math.abs(note.offset) / windowSeconds), 0) - unused.length * 0.5);
     const score = Math.round((accuracy / run.pattern.length) * 100);
+    if(hits.length) window.recordPractice?.("rhythm",score);
     run.result = { notes, extra: unused, mean, spread, score, taps: run.taps.slice() };
     const key = String(prefs.level);
     if (!prefs.best[key] || score > prefs.best[key]) prefs.best[key] = score;

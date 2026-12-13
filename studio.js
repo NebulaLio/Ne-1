@@ -77,13 +77,13 @@
   /* ==========================================================================
      A. 主題管理
      ========================================================================== */
-  const THEME_SEQUENCE = ["atlas", "nebula", "industrial", "studio"];
-  const THEME_LABELS = { atlas: "藍曬星圖", nebula: "星雲", industrial: "工業", studio: "錄音室" };
+  const THEME_SEQUENCE = THEME_OPTIONS;
+  const THEME_LABELS = {'pine': '松林', 'clay': '陶土', 'ink': '墨海', 'amber': '琥珀', 'plum': '梅酒'};
 
   function cycleTheme() {
     if (typeof state === "undefined") return;
     const index = THEME_SEQUENCE.indexOf(state.theme);
-    state.theme = THEME_SEQUENCE[(index + 1) % THEME_SEQUENCE.length] || "atlas";
+    state.theme = THEME_SEQUENCE[(index + 1) % THEME_SEQUENCE.length] || "pine";
     if (typeof applyTheme === "function") applyTheme();
     if (typeof persist === "function") persist();
     if (typeof showToast === "function") {
@@ -1698,7 +1698,10 @@
   /* ==========================================================================
      視圖切換整合
      ========================================================================== */
-  function handleViewChange(name) {
+  function handleViewChange(name) { if(name==="home" || name==="synth"){
+      if(transport.playing) pauseTransport();
+      if(transport.metronome) toggleMetronome();
+    }
     if (name === "analysis") onAnalysisEnter();
     else if (analysis.active) onAnalysisLeave();
     if (name === "fifths") renderFifths();
@@ -1768,6 +1771,12 @@
         return;
       }
       if (event.shiftKey && event.code === "Space" && !typing) {
+        if(currentViewId==="synth") return;
+        if(currentViewId==="home"){
+          event.preventDefault();
+          document.querySelector("#home [data-play]")?.click();
+          return;
+        }
         event.preventDefault();
         if (transport.playing) pauseTransport();
         else startTransport();
@@ -1830,3 +1839,4 @@
     init();
   }
 })();
+

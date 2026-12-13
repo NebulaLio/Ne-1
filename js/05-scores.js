@@ -3,7 +3,7 @@
    多格式导出（MIDI / MusicXML / PDF 打印 / GP Tab）、撤销重做与回载
    ============================================================ */
 
-const THEME_OPTIONS = ["atlas", "nebula", "industrial", "studio"];
+const THEME_OPTIONS = ['pine', 'clay', 'ink', 'amber', 'plum'];
 
 const GUITAR_TUNINGS = {
   standard: { label: "标准调弦 (E A D G B e)", midi: [40, 45, 50, 55, 59, 64], names: ["E", "A", "D", "G", "B", "e"] },
@@ -1219,7 +1219,7 @@ function initialize() {
       /* ignore */
     }
   }
-  setView(VIEW_META[initial] ? initial : "dictionary", { push: false, scroll: false, focus: false, animate: false });
+  setView(VIEW_META[initial] ? initial : "home", { push: false, scroll: false, focus: false, animate: false });
   renderLevelChrome();
   window.scrollTo(0, 0);
   if (initialHash && VIEW_META[initial]) {

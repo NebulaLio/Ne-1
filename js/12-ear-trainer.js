@@ -149,6 +149,7 @@
     if (right) stat.right += 1;
     prefs.stats[key] = stat;
     session.total += 1;
+    window.recordPractice?.("ear",Number(right));
     if (right) {
       session.correct += 1;
       session.streak += 1;

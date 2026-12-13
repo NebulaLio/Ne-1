@@ -3652,41 +3652,46 @@ body[data-theme="nebula"] {
 }
 .gf-pattern-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
   gap: 10px;
   margin-top: 12px;
 }
 .gf-pattern-card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 16px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: rgba(30, 41, 59, 0.55);
+  background: var(--surface);
   color: var(--ink);
   text-align: left;
-  transition: all 150ms ease;
+  line-height: 1.5;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
-.gf-pattern-card:hover,
-.gf-pattern-card.active {
+body[data-theme] .gf-pattern-card:hover,
+body[data-theme] .gf-pattern-card:focus-visible {
   border-color: var(--accent);
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(124, 58, 237, 0.14));
-  box-shadow: var(--glow);
+}
+.gf-pattern-card.active {
+  background: var(--surface-strong);
+  border-color: var(--accent);
 }
 .gf-pattern-card strong {
-  font-size: 14px;
-  color: #fff;
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 750;
 }
 .gf-pattern-card span {
-  font-size: 11.5px;
-  color: #fde68a;
+  font-size: 14px;
+  color: var(--accent);
   font-weight: 750;
 }
 .gf-pattern-card small {
-  font-size: 11.5px;
+  font-size: 14px;
   color: var(--muted);
-  line-height: 1.4;
+  line-height: 1.55;
 }
 .gf-advice-grid {
   display: grid;
